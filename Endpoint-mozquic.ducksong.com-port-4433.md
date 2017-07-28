@@ -4,7 +4,7 @@ It should give you a verifiable cert chain on stream 0 for mozquic.ducksong.com 
 
 It negotiates either ff000005 (-05) or f123f0c5. In general, the latter codepoint will be used for 'whatever we want to test aligned with the client in the github' but ietf-draft codepoints like -05 are meant to line up with the drafts and interop with all clients.
 
-The server should provide alpn information.
+The server should provide alpn information and it uses draft -21 of TLS 1.3 (via NSS).
 
 after handshake not a whole lot happens.. but there is a basic protocol where you can send random data on any non-0 streams.. and when you send the 3 bytes FIN the server will send you a message and then close the stream. It will also then send you a CLOSE for the connection after closing the stream.
 
