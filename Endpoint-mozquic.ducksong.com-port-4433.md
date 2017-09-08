@@ -17,3 +17,9 @@ there is a basic protocol where you can send random data on any non-0 streams.. 
 Soon I'll change this to a HTTP/0.9 style interaction.
 
 If your client does not send "FIN" the server will PING the client roughly every 30seconds. If it does not receive a valid protected packet in the following ~2 seconds (presumably an ACK to the ping) then it will close the connection.
+
+It will send you a stateless reset if you send a packet after the CLOSE is complete.
+
+It will honor the client's flow control sent in the transport parameters (if you sent them - if not, it uses large defaults). It will expect you to honor the flow control windows it announces (though its default credits are so large that you won't trip over them accidentally). It also implements stream id flow control, but as this server doesn't initiate any streams you'll need to download the library to play with that.
+
+
