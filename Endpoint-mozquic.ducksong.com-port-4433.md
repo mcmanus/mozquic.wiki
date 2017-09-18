@@ -12,11 +12,11 @@ Port 4434 does source address validation via HelloRetryRequest and Server Statel
 
 Shortly after the handshake is complete the server will send you a 1472 byte packet with a ping frame and some padding. If you ack that, the server will realize it can use a bigger MTU and future packets will reflect that.
 
-there is a basic protocol where you can send random data on any non-0 streams.. and when you send the 3 bytes FIN the server will send you a message and then close the stream. It will also then send you a CLOSE for the connection after closing the stream.
+The server will reply, HTTP/0.9 style, to requests of the form "GET URI\r\n" (you may or may not also send a quic stream fin at that point). It has responses for /index.html, /main.js, and /main.jpg (213665 bytes long). The server stop after you get to stream id 128, but parallelism below that point is fine. (that's a limitation of the endpoint, not the library).
 
-Soon I'll change this to a HTTP/0.9 style interaction.
+There is also a basic protocol where you can send random data (other than GET) on any non-0 streams.. and when you send the 3 bytes FIN the server will send you a message and then close the stream. It will also then send you a CLOSE for the connection after closing the stream.
 
-If your client does not send "FIN" the server will PING the client roughly every 30seconds. If it does not receive a valid protected packet in the following ~2 seconds (presumably an ACK to the ping) then it will close the connection.
+If your client cause a connection close the server will PING the client roughly every 30seconds. If it does not receive a valid protected packet in the following ~2 seconds (presumably an ACK to the ping) then it will close the connection.
 
 It will send you a stateless reset if you send a packet after the CLOSE is complete.
 
