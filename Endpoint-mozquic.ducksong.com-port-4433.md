@@ -2,11 +2,11 @@ There is an instance of the server running on a VM at mozquic.ducksong.com (v4 o
 
 It should give you a verifiable cert chain on stream 0 for mozquic.ducksong.com . This requires a 3 packet server plaintext flight to give the whole chain - a great opportunity for using multiple packet ack ranges!
 
-It negotiates either ff000007 (-07) or f123f0c5. In general, the latter codepoint will be used for 'whatever we want to test aligned with the client in the github' but ietf-draft codepoints like -07 are meant to line up with the drafts and interop with all clients.
+It negotiates either ff000009 (-09) or f123f0c5. In general, the latter codepoint will be used for 'whatever we want to test aligned with the client in the github' but ietf-draft codepoints like -09 are meant to line up with the drafts and interop with all clients.
 
 Transport parameters are validated if sent (and are always sent by the server) but it does not yet throw an error if the client does not send them.
 
-The server should provide alpn information (hq-07) and it uses draft -21 of TLS 1.3 (via NSS).
+The server should provide alpn information (hq-09) and it uses draft -23 of TLS 1.3 (via NSS).
 
 Port 4434 does source address validation via HelloRetryRequest and Server Stateless Retry Packets during the handshake. 4433 does not do that.
 
